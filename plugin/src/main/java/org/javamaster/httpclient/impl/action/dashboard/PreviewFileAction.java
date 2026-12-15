@@ -25,6 +25,6 @@ public class PreviewFileAction extends DashboardBaseAction {
         Project project = editor.getProject();
 
         FileEditorManager fileEditorManager = FileEditorManager.getInstance(project);
-        fileEditorManager.openFile(resBodyFile, true);
+        fileEditorManager.openFileAsync(resBodyFile, true);
     }
 }
