@@ -1,9 +1,7 @@
 package org.javamaster.httpclient.impl.utils;
 
-import com.google.gson.JsonElement;
-import com.google.gson.JsonSyntaxException;
 import consulo.application.ReadAction;
-import consulo.application.util.function.Computable;
+import consulo.application.WriteAction;
 import consulo.document.util.TextRange;
 import consulo.execution.RunManager;
 import consulo.execution.RunnerAndConfigurationSettings;
@@ -12,18 +10,15 @@ import consulo.execution.action.ConfigurationFromContext;
 import consulo.execution.action.RunConfigurationProducer;
 import consulo.fileEditor.FileEditorManager;
 import consulo.httpClient.execution.HttpRequestSupport;
-import consulo.httpClient.localize.HttpClientLocalize;
-import consulo.language.editor.WriteCommandAction;
 import consulo.language.editor.refactoring.rename.RenameProcessor;
-import consulo.language.psi.*;
+import consulo.language.psi.PsiElement;
+import consulo.language.psi.PsiFile;
+import consulo.language.psi.PsiUtilCore;
 import consulo.language.psi.util.PsiTreeUtil;
-import consulo.localize.LocalizeValue;
 import consulo.project.Project;
-import consulo.util.collection.ContainerUtil;
 import consulo.util.dataholder.Key;
 import consulo.util.lang.Pair;
 import consulo.util.lang.StringUtil;
-import consulo.util.lang.Trinity;
 import consulo.virtualFileSystem.VirtualFile;
 import org.javamaster.httpclient.NlsBundle;
 import org.javamaster.httpclient.env.EnvFileService;
@@ -32,11 +27,6 @@ import org.javamaster.httpclient.impl.resolve.VariableResolver;
 import org.javamaster.httpclient.impl.runconfig.HttpRunConfiguration;
 import org.javamaster.httpclient.impl.runconfig.HttpRunConfigurationProducer;
 import org.javamaster.httpclient.impl.ui.HttpEditorTopForm;
-import org.javamaster.httpclient.map.LinkedMultiValueMap;
-import org.javamaster.httpclient.model.HttpResponse;
-import org.javamaster.httpclient.model.ParamEnum;
-import org.javamaster.httpclient.model.PreJsFile;
-import org.javamaster.httpclient.model.SimpleTypeEnum;
 import org.javamaster.httpclient.parser.HttpFile;
 import org.javamaster.httpclient.psi.*;
 import org.javamaster.httpclient.utils.HttpUtilsPart;
@@ -45,10 +35,10 @@ import org.jspecify.annotations.Nullable;
 import java.io.File;
 import java.io.IOException;
 import java.net.URI;
-import java.net.URL;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 public class HttpUtils extends HttpUtilsPart {
@@ -523,7 +513,7 @@ public class HttpUtils extends HttpUtilsPart {
         boolean add,
         Project project
     ) {
-        return WriteCommandAction.runWriteCommandAction(project, (Computable<Boolean>) () -> {
+        return WriteAction.compute(() -> {
             if (add) {
                 PsiElement variable = createGlobalVariableAndInsert(newKey, newValue, project);
 
