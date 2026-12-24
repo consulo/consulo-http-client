@@ -5,6 +5,7 @@ import consulo.fileEditor.FileEditorManager;
 import consulo.language.editor.inspection.LocalQuickFix;
 import consulo.language.editor.inspection.PriorityAction;
 import consulo.language.editor.inspection.ProblemDescriptor;
+import consulo.language.editor.intention.preview.IntentionPreviewInfo;
 import consulo.project.Project;
 import org.javamaster.httpclient.NlsBundle;
 import org.javamaster.httpclient.impl.action.addHttp.AddAction;
@@ -32,6 +33,11 @@ public class CreateEnvVariableQuickFix implements LocalQuickFix, PriorityAction 
     public String getName() {
         String tip = isPrivate ? "private" : "";
         return NlsBundle.message("unsolved.variable", tip);
+    }
+
+    @Override
+    public IntentionPreviewInfo generatePreview(Project project, ProblemDescriptor previewDescriptor) {
+        return IntentionPreviewInfo.EMPTY;
     }
 
     @Override

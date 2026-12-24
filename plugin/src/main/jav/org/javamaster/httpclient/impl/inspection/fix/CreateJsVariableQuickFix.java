@@ -18,6 +18,7 @@ import consulo.localize.LocalizeValue;
 import consulo.navigation.Navigatable;
 import consulo.project.Project;
 import consulo.httpClient.localize.HttpClientLocalize;
+import consulo.language.editor.intention.preview.IntentionPreviewInfo;
 import org.javamaster.httpclient.HttpLanguage;
 import org.javamaster.httpclient.impl.jsPlugin.JsFacade;
 import org.javamaster.httpclient.parser.HttpFile;
@@ -43,6 +44,11 @@ public class CreateJsVariableQuickFix implements LocalQuickFix, PriorityAction {
     public LocalizeValue getName() {
         LocalizeValue tip = global ? HttpClientLocalize.global() : HttpClientLocalize.preRequest();
         return HttpClientLocalize.unsolvedHandlerVariable(tip);
+    }
+
+    @Override
+    public IntentionPreviewInfo generatePreview(Project project, ProblemDescriptor previewDescriptor) {
+        return IntentionPreviewInfo.EMPTY;
     }
 
     @Override

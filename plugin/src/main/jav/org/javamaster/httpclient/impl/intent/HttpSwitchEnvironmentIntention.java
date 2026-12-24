@@ -35,6 +35,11 @@ public class HttpSwitchEnvironmentIntention extends BaseIntentionAction {
     }
 
     @Override
+    public boolean startInWriteAction() {
+        return false;
+    }
+
+    @Override
     public void invoke(@NotNull Project project, Editor editor, PsiFile file) throws IncorrectOperationException {
         HttpEditorTopForm topForm = HttpEditorTopForm.getSelectedEditorTopForm(project);
         if (topForm == null) {

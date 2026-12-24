@@ -8,6 +8,7 @@ import consulo.fileEditor.FileEditorManager;
 import consulo.language.editor.inspection.LocalQuickFix;
 import consulo.language.editor.inspection.PriorityAction;
 import consulo.language.editor.inspection.ProblemDescriptor;
+import consulo.language.editor.intention.preview.IntentionPreviewInfo;
 import consulo.language.psi.PsiDocumentManager;
 import consulo.language.psi.PsiElement;
 import consulo.language.psi.PsiUtilCore;
@@ -31,6 +32,11 @@ public class CreateFileVariableQuickFix implements LocalQuickFix, PriorityAction
     @Override
     public String getName() {
         return NlsBundle.message("unsolved.global.variable");
+    }
+
+    @Override
+    public IntentionPreviewInfo generatePreview(Project project, ProblemDescriptor previewDescriptor) {
+        return IntentionPreviewInfo.EMPTY;
     }
 
     @Override
